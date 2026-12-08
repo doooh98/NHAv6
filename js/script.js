@@ -8,16 +8,19 @@ let isPaused=false;
 
 function buildTrack(){
   track.innerHTML='';
-  const group=document.createElement('div');
-  group.className='group';
-  clients.forEach(c=>{
-    const im=document.createElement('img');
-    im.src=c.src;
-    im.alt=c.alt;
-    if(c.narrow)im.classList.add('logo-narrow');
-    group.append(im);
-  });
-  track.append(group);
+  for(let rep=0;rep<2;rep++){
+    const group=document.createElement('div');
+    group.className='group';
+    if(rep>0)group.setAttribute('aria-hidden','true');
+    clients.forEach(c=>{
+      const im=document.createElement('img');
+      im.src=c.src;
+      im.alt=c.alt;
+      if(c.narrow)im.classList.add('logo-narrow');
+      group.append(im);
+    });
+    track.append(group);
+  }
 }
 buildTrack();
 
